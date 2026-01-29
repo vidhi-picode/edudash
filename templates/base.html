@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description"
+        content="Modern Education Admin Dashboard for schools, colleges, universities, and eLearning platforms. Includes student and course management, attendance, exams, payments, analytics, and a fully responsive clean UI—ideal for LMS, coaching centers, and academic admin systems.">
+    <meta name="keywords"
+        content="Education Admin Dashboard, School Admin Panel, College Dashboard, University Dashboard, LMS Dashboard, eLearning Admin Template, Student Management System, Course Management, Education Template, Study Dashboard, Online Learning Dashboard, Academic Admin Panel, Bootstrap Dashboard, React Education Dashboard, Next.js Education Template">
+    <meta name="robots" content="INDEX,FOLLOW">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Edudash - School, College & LMS Admin Dashboard Template{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}" sizes="16x16">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/remixicon.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lib/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lib/apexcharts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lib/dataTables.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lib/flatpickr.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lib/full-calendar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lib/calendar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+
+    {% include 'partials/theme_customizer.html' %}
+
+    <div class="overlay bg-black bg-opacity-50 w-100 h-100 position-fixed z-9 visibility-hidden opacity-0 duration-300">
+    </div>
+
+    {% include 'partials/sidebar.html' %}
+
+    <main class="dashboard-main">
+        {% include 'partials/header.html' %}
+
+        <div class="dashboard-main-body">
+            {% block content %}{% endblock %}
+        </div>
+
+        {% include 'partials/footer.html' %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/lib/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/lib/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/lib/apexcharts.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/lib/iconify-icon.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/lib/dataTables.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/lib/jquery-ui.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>
